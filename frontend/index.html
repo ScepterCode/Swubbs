@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    
+    <!-- PWA Meta Tags -->
+    <title>Swubs - Lifestyle Super Wallet</title>
+    <meta name="description" content="Unified lifestyle super wallet with secure payments, marketplace, and P2P transfers optimized for Nigeria's mobile web users" />
+    <meta name="keywords" content="wallet, payments, P2P transfers, marketplace, Nigeria, mobile, PWA, cryptocurrency, escrow, referrals" />
+    <meta name="author" content="Swubs" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Theme and Display -->
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="background-color" content="#ffffff" />
+    <meta name="display" content="standalone" />
+    <meta name="color-scheme" content="light" />
+    
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Swubs" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    
+    <!-- Android PWA Support -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Swubs" />
+    
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileColor" content="#3b82f6" />
+    <meta name="msapplication-TileImage" content="/pwa-192x192.png" />
+    <meta name="msapplication-config" content="/browserconfig.xml" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swubs.app/" />
+    <meta property="og:title" content="Swubs - Lifestyle Super Wallet" />
+    <meta property="og:description" content="Unified lifestyle super wallet with secure payments, marketplace, and P2P transfers optimized for Nigeria's mobile web users" />
+    <meta property="og:image" content="/pwa-512x512.png" />
+    <meta property="og:site_name" content="Swubs" />
+    <meta property="og:locale" content="en_NG" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://swubs.app/" />
+    <meta property="twitter:title" content="Swubs - Lifestyle Super Wallet" />
+    <meta property="twitter:description" content="Unified lifestyle super wallet with secure payments, marketplace, and P2P transfers optimized for Nigeria's mobile web users" />
+    <meta property="twitter:image" content="/pwa-512x512.png" />
+    
+    <!-- Security -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    
+    <!-- Preconnect to external services -->
+    <link rel="preconnect" href="https://api.supabase.co" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- DNS Prefetch -->
+    <link rel="dns-prefetch" href="//api.supabase.co" />
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#3b82f6" />
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Swubs",
+      "description": "Unified lifestyle super wallet with secure payments, marketplace, and P2P transfers optimized for Nigeria's mobile web users",
+      "url": "https://swubs.app",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "NGN"
+      },
+      "author": {
+        "@type": "Organization",
+        "name": "Swubs"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

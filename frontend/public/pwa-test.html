@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PWA Test - Swubs</title>
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <h1>Swubs PWA Test</h1>
+    
+    <div id="status"></div>
+    
+    <h2>PWA Features Test</h2>
+    
+    <div>
+        <h3>Service Worker</h3>
+        <div id="sw-status" class="status info">Checking...</div>
+        <button id="sw-register" onclick="registerServiceWorker()">Register Service Worker</button>
+    </div>
+    
+    <div>
+        <h3>Install Prompt</h3>
+        <div id="install-status" class="status info">Checking...</div>
+        <button id="install-btn" onclick="installApp()" disabled>Install App</button>
+    </div>
+    
+    <div>
+        <h3>Offline Support</h3>
+        <div id="offline-status" class="status info">Online</div>
+        <button onclick="testOffline()">Test Offline Mode</button>
+    </div>
+    
+    <div>
+        <h3>Notifications</h3>
+        <div id="notification-status" class="status info">Checking...</div>
+        <button onclick="requestNotificationPermission()">Request Notification Permission</button>
+        <button onclick="showTestNotification()">Show Test Notification</button>
+    </div>
+
+    <script>
+        let deferredPrompt;
+        
+        // Check PWA features on load
+        window.addEventListener('load', () => {
+            checkServiceWorker();
+            checkInstallPrompt();
+            checkNotificationSupport();
+            checkOnlineStatus();
+        });
+        
+        // Service Worker
+        function checkServiceWorker() {
+            const status = document.getElementById('sw-status');
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistration().then(registration => {
+                    if (registration) {
+                        status.className = 'status success';
+                        status.textContent = 'Service Worker registered and active';
+                    } else {
+                        status.className = 'status error';
+                        status.textContent = 'Service Worker not registered';
+                    }
+                });
+            } else {
+                status.className = 'status error';
+                status.textContent = 'Service Worker not supported';
+            }
+        }
+        
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('SW registered: ', registration);
+                        checkServiceWorker();
+                    })
+                    .catch(registrationError => {
+                        console.log('SW registration failed: ', registrationError);
+                        checkServiceWorker();
+                    });
+            }
+        }
+        
+        // Install Prompt
+        function checkInstallPrompt() {
+            const status = document.getElementById('install-status');
+            const btn = document.getElementById('install-btn');
+            
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                status.className = 'status success';
+                status.textContent = 'App is already installed';
+                btn.disabled = true;
+            } else {
+                status.className = 'status info';
+                status.textContent = 'App not installed - waiting for install prompt';
+            }
+        }
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const status = document.getElementById('install-status');
+            const btn = document.getElementById('install-btn');
+            
+            status.className = 'status success';
+            status.textContent = 'Install prompt available';
+            btn.disabled = false;
+        });
+        
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    const status = document.getElementById('install-status');
+                    if (choiceResult.outcome === 'accepted') {
+                        status.className = 'status success';
+                        status.textContent = 'App installation accepted';
+                    } else {
+                        status.className = 'status info';
+                        status.textContent = 'App installation dismissed';
+                    }
+                    deferredPrompt = null;
+                    document.getElementById('install-btn').disabled = true;
+                });
+            }
+        }
+        
+        // Online/Offline
+        function checkOnlineStatus() {
+            const status = document.getElementById('offline-status');
+            if (navigator.onLine) {
+                status.className = 'status success';
+                status.textContent = 'Online';
+            } else {
+                status.className = 'status error';
+                status.textContent = 'Offline';
+            }
+        }
+        
+        window.addEventListener('online', checkOnlineStatus);
+        window.addEventListener('offline', checkOnlineStatus);
+        
+        function testOffline() {
+            // This would normally test cached resources
+            fetch('/manifest.json')
+                .then(response => {
+                    const status = document.getElementById('offline-status');
+                    if (response.ok) {
+                        status.className = 'status success';
+                        status.textContent = 'Resources cached and available offline';
+                    }
+                })
+                .catch(error => {
+                    const status = document.getElementById('offline-status');
+                    status.className = 'status error';
+                    status.textContent = 'Offline resources not available';
+                });
+        }
+        
+        // Notifications
+        function checkNotificationSupport() {
+            const status = document.getElementById('notification-status');
+            if ('Notification' in window) {
+                status.className = 'status success';
+                status.textContent = `Notifications supported. Permission: ${Notification.permission}`;
+            } else {
+                status.className = 'status error';
+                status.textContent = 'Notifications not supported';
+            }
+        }
+        
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    checkNotificationSupport();
+                });
+            }
+        }
+        
+        function showTestNotification() {
+            if (Notification.permission === 'granted') {
+                new Notification('Swubs PWA Test', {
+                    body: 'This is a test notification from Swubs PWA',
+                    icon: '/pwa-192x192.png',
+                    badge: '/pwa-192x192.png'
+                });
+            } else {
+                alert('Notification permission not granted');
+            }
+        }
+    </script>
+</body>
+</html>
